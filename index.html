@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✨ Química da Aprovação</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #e8a0b0;
+    --rose-deep: #c96a82;
+    --rose-light: #f7d6df;
+    --blush: #fce8ee;
+    --lavender: #c9b8e8;
+    --lav-light: #ede8f7;
+    --mint: #a8d8c8;
+    --cream: #fdf6f0;
+    --sand: #f5ede3;
+    --text: #3a2a35;
+    --text-soft: #7a5a68;
+    --gold: #d4a060;
+    --white: #fff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ---- NOISE TEXTURE OVERLAY ---- */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ---- HERO ---- */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f7d6df 0%, #ede8f7 40%, #fdf6f0 70%, #fce8ee 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 40px 20px;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(201,182,232,0.4) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: float 8s ease-in-out infinite;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(232,160,176,0.35) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: float 10s ease-in-out infinite reverse;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-30px) scale(1.05); }
+  }
+
+  .hero-badge {
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(201,106,130,0.2);
+    border-radius: 50px;
+    padding: 8px 24px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--rose-deep);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    position: relative; z-index: 1;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    text-align: center;
+    color: var(--text);
+    position: relative; z-index: 1;
+    max-width: 800px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--rose-deep);
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--text-soft);
+    text-align: center;
+    max-width: 520px;
+    margin-top: 20px;
+    line-height: 1.7;
+    position: relative; z-index: 1;
+    font-weight: 300;
+  }
+
+  .hero-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 40px;
+    justify-content: center;
+    position: relative; z-index: 1;
+  }
+
+  .nav-pill {
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(8px);
+    border: 1.5px solid rgba(201,106,130,0.25);
+    border-radius: 50px;
+    padding: 10px 22px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--rose-deep);
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .nav-pill:hover {
+    background: var(--rose-deep);
+    color: white;
+    border-color: var(--rose-deep);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(201,106,130,0.3);
+  }
+
+  /* ---- DECO DIVIDER ---- */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 60px auto 40px;
+    max-width: 900px;
+    padding: 0 24px;
+  }
+  .divider-line { flex: 1; height: 1px; background: linear-gradient(to right, transparent, var(--rose), transparent); }
+  .divider-icon { font-size: 1.2rem; }
+
+  /* ---- SECTIONS ---- */
+  .section {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 20px 24px 60px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .section-title span {
+    color: var(--rose-deep);
+  }
+
+  .section-sub {
+    color: var(--text-soft);
+    font-size: 0.95rem;
+    margin-bottom: 36px;
+    font-weight: 300;
+  }
+
+  /* ---- CARDS ---- */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    background: white;
+    border-radius: 20px;
+    padding: 28px;
+    border: 1px solid rgba(232,160,176,0.2);
+    box-shadow: 0 4px 20px rgba(201,106,130,0.08);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(to right, var(--rose), var(--lavender));
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 36px rgba(201,106,130,0.18);
+  }
+
+  .card-icon { font-size: 2rem; margin-bottom: 14px; }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--text);
+  }
+  .card p { font-size: 0.9rem; color: var(--text-soft); line-height: 1.65; }
+
+  /* ---- TOPIC BLOCKS ---- */
+  .topic-block {
+    background: white;
+    border-radius: 24px;
+    padding: 36px;
+    margin-bottom: 28px;
+    border: 1px solid rgba(232,160,176,0.15);
+    box-shadow: 0 4px 24px rgba(201,106,130,0.07);
+  }
+
+  .topic-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+    cursor: pointer;
+  }
+
+  .topic-emoji {
+    width: 48px; height: 48px;
+    background: var(--blush);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+  }
+
+  .topic-title-wrap { flex: 1; }
+  .topic-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .topic-subtitle { font-size: 0.83rem; color: var(--text-soft); margin-top: 2px; }
+
+  .toggle-btn {
+    background: var(--blush);
+    border: none;
+    border-radius: 50%;
+    width: 32px; height: 32px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: transform 0.3s;
+    color: var(--rose-deep);
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .topic-content { display: none; }
+  .topic-content.open { display: block; }
+
+  /* ---- HIGHLIGHT BOXES ---- */
+  .highlight {
+    border-radius: 14px;
+    padding: 18px 22px;
+    margin-bottom: 18px;
+    font-size: 0.92rem;
+    line-height: 1.7;
+  }
+
+  .hl-rose { background: var(--blush); border-left: 3px solid var(--rose-deep); }
+  .hl-lav  { background: var(--lav-light); border-left: 3px solid var(--lavender); }
+  .hl-mint { background: #e8f5f0; border-left: 3px solid var(--mint); }
+  .hl-gold { background: #fdf0e0; border-left: 3px solid var(--gold); }
+
+  .highlight strong { color: var(--rose-deep); }
+
+  /* ---- TABLE ---- */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    margin: 18px 0;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  thead tr { background: var(--rose-light); }
+  thead th { padding: 12px 16px; text-align: left; font-weight: 600; color: var(--rose-deep); }
+  tbody tr { border-bottom: 1px solid rgba(232,160,176,0.2); }
+  tbody tr:nth-child(even) { background: var(--cream); }
+  tbody td { padding: 10px 16px; color: var(--text); }
+
+  /* ---- FORMULA ---- */
+  .formula {
+    background: linear-gradient(135deg, #f7d6df, #ede8f7);
+    border-radius: 12px;
+    padding: 16px 22px;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    margin: 14px 0;
+    color: var(--text);
+    font-style: italic;
+    border: 1px solid rgba(201,182,232,0.3);
+  }
+
+  /* ---- QUESTOES RESOLVIDAS ---- */
+  .question-block {
+    background: white;
+    border-radius: 18px;
+    margin-bottom: 22px;
+    overflow: hidden;
+    border: 1px solid rgba(232,160,176,0.2);
+    box-shadow: 0 3px 16px rgba(201,106,130,0.07);
+  }
+
+  .question-header {
+    background: linear-gradient(135deg, var(--blush), var(--lav-light));
+    padding: 18px 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .q-number {
+    background: var(--rose-deep);
+    color: white;
+    border-radius: 50%;
+    width: 32px; height: 32px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .q-text { font-size: 0.93rem; line-height: 1.65; color: var(--text); }
+
+  .question-body { padding: 22px 24px; }
+
+  .answer-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--rose-deep);
+    margin-bottom: 10px;
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  .answer-label::before { content: '✨'; }
+
+  .answer-text { font-size: 0.9rem; line-height: 1.7; color: var(--text-soft); }
+
+  .answer-box {
+    background: var(--cream);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-top: 10px;
+    border: 1px dashed rgba(201,106,130,0.3);
+    font-size: 0.9rem;
+    color: var(--text);
+    line-height: 1.65;
+  }
+
+  /* ---- QUIZ ---- */
+  .quiz-container {
+    background: white;
+    border-radius: 24px;
+    padding: 40px;
+    border: 1px solid rgba(232,160,176,0.2);
+    box-shadow: 0 8px 40px rgba(201,106,130,0.1);
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .quiz-progress {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 30px;
+  }
+
+  .progress-dot {
+    flex: 1;
+    height: 5px;
+    border-radius: 99px;
+    background: var(--rose-light);
+    transition: background 0.3s;
+  }
+
+  .progress-dot.done { background: var(--rose-deep); }
+  .progress-dot.active { background: var(--lavender); }
+
+  .quiz-q-num {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--rose-deep);
+    margin-bottom: 12px;
+  }
+
+  .quiz-question {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    line-height: 1.5;
+    color: var(--text);
+    margin-bottom: 28px;
+  }
+
+  .quiz-options { display: flex; flex-direction: column; gap: 12px; }
+
+  .quiz-option {
+    border: 2px solid rgba(232,160,176,0.3);
+    border-radius: 14px;
+    padding: 14px 20px;
+    cursor: pointer;
+    transition: all 0.25s;
+    font-size: 0.92rem;
+    color: var(--text);
+    background: white;
+    text-align: left;
+  }
+
+  .quiz-option:hover { border-color: var(--rose); background: var(--blush); }
+  .quiz-option.correct { border-color: #5cb85c; background: #f0fbf0; color: #2d6a2d; font-weight: 500; }
+  .quiz-option.wrong { border-color: #e05050; background: #fff5f5; color: #a02020; }
+  .quiz-option.disabled { cursor: default; }
+
+  .quiz-feedback {
+    margin-top: 18px;
+    border-radius: 12px;
+    padding: 16px 20px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    display: none;
+  }
+
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.ok { background: #f0fbf0; color: #2d6a2d; border: 1px solid #c3e6c3; }
+  .quiz-feedback.fail { background: #fff5f5; color: #a02020; border: 1px solid #f5c0c0; }
+
+  .quiz-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 30px;
+  }
+
+  .quiz-score {
+    font-size: 0.9rem;
+    color: var(--text-soft);
+    font-weight: 500;
+  }
+
+  .btn {
+    background: var(--rose-deep);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 12px 28px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.25s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .btn:hover { background: #b05070; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(201,106,130,0.4); }
+  .btn-lav { background: var(--lavender); color: var(--text); }
+  .btn-lav:hover { background: #b8a3d8; box-shadow: 0 6px 20px rgba(201,182,232,0.5); }
+  .btn-outline { background: transparent; border: 2px solid var(--rose-deep); color: var(--rose-deep); }
+  .btn-outline:hover { background: var(--rose-deep); color: white; }
+
+  .quiz-result {
+    text-align: center;
+    padding: 20px 0;
+    display: none;
+  }
+
+  .quiz-result.show { display: block; }
+
+  .result-emoji { font-size: 4rem; margin-bottom: 16px; }
+  .result-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+    color: var(--text);
+  }
+  .result-sub { color: var(--text-soft); margin-bottom: 24px; font-size: 0.95rem; }
+  .result-score { font-size: 3rem; font-weight: 700; color: var(--rose-deep); font-family: 'Playfair Display', serif; }
+
+  /* ---- FOOTER ---- */
+  footer {
+    background: var(--text);
+    color: rgba(255,255,255,0.7);
+    text-align: center;
+    padding: 40px 24px;
+    font-size: 0.88rem;
+    margin-top: 80px;
+  }
+  footer strong { color: var(--rose); }
+
+  /* ---- TAGS ---- */
+  .tag {
+    display: inline-block;
+    background: var(--rose-light);
+    color: var(--rose-deep);
+    border-radius: 50px;
+    padding: 4px 12px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    margin: 4px 4px 4px 0;
+  }
+
+  .tag-lav { background: var(--lav-light); color: #7060a0; }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 2.4rem; }
+    .topic-block { padding: 22px 18px; }
+    .quiz-container { padding: 24px 18px; }
+    .question-body { padding: 16px 18px; }
+  }
+
+  /* ---- ANIMATIONS ---- */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up { animation: fadeUp 0.7s ease both; }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.2s; }
+  .delay-3 { animation-delay: 0.3s; }
+
+  /* ul styling inside card/topic */
+  .content-list { list-style: none; padding: 0; }
+  .content-list li {
+    padding: 6px 0 6px 20px;
+    position: relative;
+    font-size: 0.9rem;
+    color: var(--text-soft);
+    line-height: 1.6;
+  }
+  .content-list li::before {
+    content: '✿';
+    position: absolute; left: 0;
+    color: var(--rose);
+    font-size: 0.75rem;
+    top: 8px;
+  }
+
+  .sticky-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(253,246,240,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(232,160,176,0.2);
+    padding: 12px 24px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .sticky-nav a {
+    font-size: 0.82rem;
+    color: var(--rose-deep);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 50px;
+    transition: all 0.2s;
+  }
+
+  .sticky-nav a:hover { background: var(--rose-deep); color: white; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">✨ Ensino Médio • Química</div>
+  <h1 class="fade-up">Química da<br><em>Aprovação</em> 🌸</h1>
+  <p class="hero-sub fade-up delay-1">Tudo o que vai cair na sua prova — resumido, organizado e sem enrolação. Você consegue! 💕</p>
+  <div class="hero-nav fade-up delay-2">
+    <a class="nav-pill" href="#organica">🧪 Química Orgânica</a>
+    <a class="nav-pill" href="#funcoes">🌸 Funções Químicas</a>
+    <a class="nav-pill" href="#solucoes">💧 Soluções</a>
+    <a class="nav-pill" href="#concentracao">⚗️ Concentração</a>
+    <a class="nav-pill" href="#questoes">📝 Questões</a>
+    <a class="nav-pill" href="#quiz">🎯 Quiz</a>
+  </div>
+</section>
+
+<!-- STICKY NAV -->
+<nav class="sticky-nav">
+  <a href="#organica">Orgânica</a>
+  <a href="#funcoes">Funções</a>
+  <a href="#solucoes">Soluções</a>
+  <a href="#concentracao">Concentração</a>
+  <a href="#questoes">Questões</a>
+  <a href="#quiz">Quiz</a>
+</nav>
+
+<!-- ===== QUÍMICA ORGÂNICA ===== -->
+<div class="divider"><div class="divider-line"></div><span class="divider-icon">🌿</span><div class="divider-line"></div></div>
+<section class="section" id="organica">
+  <div class="section-title">Química <span>Orgânica</span> & Hidrocarbonetos</div>
+  <p class="section-sub">Carbono é o rei aqui — entenda como ele forma tudo.</p>
+
+  <!-- Carbono e Hibridização -->
+  <div class="topic-block">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-emoji">⚛️</div>
+      <div class="topic-title-wrap">
+        <div class="topic-title">Ligações do Carbono & Hibridização</div>
+        <div class="topic-subtitle">Geometria e tipos de ligação</div>
+      </div>
+      <button class="toggle-btn">﹢</button>
+    </div>
+    <div class="topic-content">
+      <div class="highlight hl-rose">
+        O carbono tem <strong>4 elétrons na camada de valência</strong>, podendo fazer 4 ligações. É isso que torna a química orgânica tão rica!
+      </div>
+      <table>
+        <thead><tr><th>Hibridização</th><th>Ligações</th><th>Geometria</th><th>Exemplo</th></tr></thead>
+        <tbody>
+          <tr><td><strong>sp³</strong></td><td>Apenas simples (σ)</td><td>Tetraédrica (109,5°)</td><td>Metano CH₄, alcanos</td></tr>
+          <tr><td><strong>sp²</strong></td><td>1 dupla (σ + π)</td><td>Trigonal plana (120°)</td><td>Etileno, benzeno</td></tr>
+          <tr><td><strong>sp</strong></td><td>1 tripla (σ + 2π)</td><td>Linear (180°)</td><td>Acetileno, alcinos</td></tr>
+        </tbody>
+      </table>
+      <div class="highlight hl-gold">
+        <strong>Macete:</strong> quantas ligações duplas/triplas tem o carbono = qual hibridização. Só simples → sp³ | Uma dupla → sp² | Tripla → sp
+      </div>
+    </div>
+  </div>
+
+  <!-- Tipos de fórmulas e cadeia -->
+  <div class="topic-block">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-emoji">🔗</div>
+      <div class="topic-title-wrap">
+        <div class="topic-title">Tipos de Fórmulas e Classificação da Cadeia</div>
+        <div class="topic-subtitle">Aberta, fechada, ramificada, saturada...</div>
+      </div>
+      <button class="toggle-btn">﹢</button>
+    </div>
+    <div class="topic-content">
+      <table>
+        <thead><tr><th>Fórmula</th><th>O que mostra</th><th>Exemplo (Propano)</th></tr></thead>
+        <tbody>
+          <tr><td>Molecular</td><td>Quantidade de átomos</td><td>C₃H₈</td></tr>
+          <tr><td>Estrutural completa</td><td>Todas as ligações</td><td>H₃C — CH₂ — CH₃</td></tr>
+          <tr><td>Estrutural simplificada</td><td>Grupos sem detalhar H</td><td>CH₃-CH₂-CH₃</td></tr>
+          <tr><td>Bastão (linha-ângulo)</td><td>Só os vértices/C</td><td>∧ (triângulo aberto)</td></tr>
+        </tbody>
+      </table>
+      <div class="highlight hl-lav">
+        <strong>Classificações importantes da cadeia:</strong><br>
+        🔹 <strong>Aberta (alifática)</strong> — sem ciclo, cadeia aberta. <em>Ex: butano</em><br>
+        🔹 <strong>Fechada (cíclica)</strong> — tem anel/ciclo. <em>Ex: ciclo-hexano, benzeno</em><br>
+        🔹 <strong>Linear</strong> — sem ramificação<br>
+        🔹 <strong>Ramificada</strong> — tem bifurcação (radical pendurado)<br>
+        🔹 <strong>Saturada</strong> — só ligações simples<br>
+        🔹 <strong>Insaturada</strong> — tem pelo menos uma dupla ou tripla ligação<br>
+        🔹 <strong>Aromática</strong> — tem anel benzênico
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidrocarbonetos e nomenclatura -->
+  <div class="topic-block">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-emoji">📛</div>
+      <div class="topic-title-wrap">
+        <div class="topic-title">Nomenclatura de Hidrocarbonetos (IUPAC)</div>
+        <div class="topic-subtitle">Como nomear: prefixo + infixo + sufixo</div>
+      </div>
+      <button class="toggle-btn">﹢</button>
+    </div>
+    <div class="topic-content">
+      <div class="highlight hl-rose">
+        <strong>Regra geral:</strong> [radical/prefixo] + [infixo] + [sufixo]<br>
+        Prefixo = quantidade de carbonos | Infixo = tipo de ligação | Sufixo = função
+      </div>
+      <table>
+        <thead><tr><th>Nº de C</th><th>Prefixo</th><th>Nº de C</th><th>Prefixo</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Met-</td><td>6</td><td>Hex-</td></tr>
+          <tr><td>2</td><td>Et-</td><td>7</td><td>Hept-</td></tr>
+          <tr><td>3</td><td>Prop-</td><td>8</td><td>Oct-</td></tr>
+          <tr><td>4</td><td>But-</td><td>9</td><td>Non-</td></tr>
+          <tr><td>5</td><td>Pent-</td><td>10</td><td>Dec-</td></tr>
+        </tbody>
+      </table>
+      <table>
+        <thead><tr><th>Infixo</th><th>Tipo de ligação</th><th>Sufixo</th><th>Família</th></tr></thead>
+        <tbody>
+          <tr><td>-an-</td><td>Só simples</td><td>-o</td><td>Alcano/cicloalcano</td></tr>
+          <tr><td>-en-</td><td>Uma dupla</td><td>-o</td><td>Alceno</td></tr>
+          <tr><td>-in-</td><td>Uma tripla</td><td>-o</td><td>Alcino</td></tr>
+          <tr><td>-adien-</td><td>Duas duplas</td><td>-o</td><td>Alcadieno</td></tr>
+        </tbody>
+      </table>
+      <div class="highlight hl-gold">
+        <strong>Passos para nomear:</strong><br>
+        1. Encontre a cadeia carbônica mais longa (cadeia principal)<br>
+        2. Numere do lado mais próximo da insaturação/radical<br>
+        3. Indique posição dos radicais e insaturações<br>
+        4. Nome = posição + nome do radical + prefixo + infixo + sufixo
+      </div>
+    </div>
+  </div>
+
+  <!-- Radicais -->
+  <div class="topic-block">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-emoji">🌱</div>
+      <div class="topic-title-wrap">
+        <div class="topic-title">Radicais Orgânicos</div>
+        <div class="topic-subtitle">Metil, etil, propil, isopropil e amigos</div>
+      </div>
+      <button class="toggle-btn">﹢</button>
+    </div>
+    <div class="topic-content">
+      <div class="highlight hl-lav">Radical = fragmento de hidrocarboneto que perdeu 1 H. Termina em <strong>-il</strong> ou <strong>-ila</strong>.</div>
+      <table>
+        <thead><tr><th>Radical</th><th>Fórmula</th><th>Origem</th></tr></thead>
+        <tbody>
+          <tr><td>Metil (metila)</td><td>CH₃ —</td><td>Metano</td></tr>
+          <tr><td>Etil (etila)</td><td>CH₃CH₂ —</td><td>Etano</td></tr>
+          <tr><td>Propil (n-propil)</td><td>CH₃CH₂CH₂ —</td><td>Propano (linear)</td></tr>
+          <tr><td>Isopropil</td><td>(CH₃)₂CH —</td><td>Propano (ramificado)</td></tr>
+          <tr><td>Butil (n-butil)</td><td>C₄H₉ — (linear)</td><td>Butano</td></tr>
+          <tr><td>Fenil</td><td>C₆H₅ —</td><td>Benzeno</td></tr>
+          <tr><td>Benzil</td><td>C₆H₅CH₂ —</td><td>Tolueno</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Petróleo -->
+  <div class="topic-block">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-emoji">🛢️</div>
+      <div class="topic-title-wrap">
+        <div class="topic-title">Petróleo: Extração, Refino e Derivados</div>
+        <div class="topic-subtitle">O que é destilação fracionada e quais os produtos</div>
+      </div>
+      <button class="toggle-btn">﹢</button>
+    </div>
+    <div class="topic-content">
+      <div class="highlight hl-rose">
+        O petróleo bruto é uma mistura de hidrocarbonetos separada por <strong>destilação fracionada</strong> — diferentes temperaturas de ebulição permitem separar os componentes.
+      </div>
+      <table>
+        <thead><tr><th>Derivado</th><th>Faixa (°C)</th><th>Uso</th></tr></thead>
+        <tbody>
+          <tr><td>Gás liquefeito (GLP)</td><td>abaixo de 30°C</td><td>Gás de cozinha (propano/butano)</td></tr>
+          <tr><td>Gasolina</td><td>30–200°C</td><td>Combustível veicular</td></tr>
+          <tr><td>Querosene</td><td>150–250°C</td><td>Aviação, iluminação</td></tr>
+          <tr><td>Óleo diesel</td><td>200–350°C</td><td>Caminhões, ônibus</td></tr>
+          <tr><td>Óleo lubrificante</td><td>300–400°C</td><td>Lubrificação de motores</td></tr>
+          <tr><td>Parafina / Asfalto</td><td>&gt;400°C (resíduo)</td><td>Velas, pavimentação</td></tr>
+        </tbody>
+      </table>
+      <div class="highlight hl-gold">
+        <strong>Cracking:</strong> quebra de moléculas grandes para obter gasolina a partir de frações pesadas do petróleo (processo catalítico ou térmico).
+      </div>
+    </div>
+  </div>
+
+  <!-- Benzeno orto meta para -->
+  <div class="topic-block">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-emoji">⬡</div>
+      <div class="topic-title-wrap">
+        <div class="topic-title">Posições no Anel Benzênico: Orto, Meta e Para</div>
+        <div class="topic-subtitle">Como identificar a posição dos radicais</div>
+      </div>
+      <button class="toggle-btn">﹢</button>
+    </div>
+    <div class="topic-content">
+      <div class="highlight hl-lav">
+        O benzeno tem 6 carbonos em anel (numerados 1 a 6). Quando há <strong>2 radicais</strong> no anel:
+      </div>
+      <table>
+        <thead><tr><th>Prefixo</th><th>Posições</th><th>Exemplo</th></tr></thead>
+        <tbody>
+          <tr><td><strong>orto (o-)</strong></td><td>1,2 (carbono vizinho)</td><td>o-diclorobenzeno</td></tr>
+          <tr><td><strong>meta (m-)</strong></td><td>1,3 (um carbono de distância)</td><td>m-diclorobenzeno</td></tr>
+          <tr><td><strong>para (p-)</strong></td><td>1,4 (lados opostos)</td><td>p-diclorobenzeno</td></tr>
+        </tbody>
+      </table>
+      <div class="highlight hl-mint">
+        <strong>Macete visual:</strong> imagine o anel como um hexágono. Orto = lado a lado. Meta = um pulando. Para = lados opostos (como olhar no espelho).
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FUNÇÕES OXIGENADAS ===== -->
+<div class="divider"><div class="divider-line"></div><span class="divider-icon">🌸</span><div class="divider-line"></div></div>
+<section class="section" id="funcoes">
+  <div class="section-title">Funções <span>Químicas</span></div>
+  <p class="section-sub">Funções oxigenadas, haletos e como identificar cada uma.</p>
+
+  <div class="topic-block">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-emoji">🍷</div>
+      <div class="topic-title-wrap">
+        <div class="topic-title">Funções Oxigenadas</div>
+        <div class="topic-subtitle">Álcoois, aldeídos, cetonas, ácidos, ésteres, éteres, fenóis e enóis</div>
+      </div>
+      <button class="toggle-btn">﹢</button>
+    </div>
+    <div class="topic-content">
+      <table>
+        <thead><tr><th>Função</th><th>Grupo funcional</th><th>Sufixo IUPAC</th><th>Exemplo</th></tr></thead>
+        <tbody>
+          <tr><td>Álcool</td><td>— OH (em C saturado)</td><td>-ol</td><td>Etanol (CH₃CH₂OH)</td></tr>
+          <tr><td>Enol</td><td>— OH (em C com dupla)</td><td>-enol</td><td>Vinil álcool</td></tr>
+          <tr><td>Fenol</td><td>— OH (em anel benzênico)</td><td>fenol</td><td>C₆H₅OH</td></tr>
+          <tr><td>Aldeído</td><td>— CHO (extremidade)</td><td>-al</td><td>Metanal (HCHO)</td></tr>
+          <tr><td>Cetona</td><td>C=O (meio da cadeia)</td><td>-ona</td><td>Propanona (acetona)</td></tr>
+          <tr><td>Ácido carboxílico</td><td>— COOH</td><td>ácido …-oico</td><td>Ác. acético (CH₃COOH)</td></tr>
+          <tr><td>Éster</td><td>— COO —</td><td>…-oato de …-ila</td><td>Acetato de etila</td></tr>
+          <tr><td>Éter</td><td>— O — (entre 2C)</td><td>…óxi…ano</td><td>Etóxietano (éter etílico)</td></tr>
+        </tbody>
+      </table>
+      <div class="highlight hl-rose">
+        <strong>Como diferenciar rápido:</strong><br>
+        🔸 OH no C de saturado → álcool | OH no benzeno → fenol | OH no C com dupla → enol<br>
+        🔸 C=O na ponta → aldeído | C=O no meio → cetona<br>
+        🔸 COOH → ácido carboxílico | COO → éster | O entre carbonos → éter
+      </div>
+      <div class="highlight hl-lav">
+        <strong>Nomenclatura de Éteres:</strong><br>
+        Menor cadeia + <strong>óxi</strong> + maior cadeia + <strong>-ano</strong><br>
+        Ex: CH₃ — O — CH₂CH₃ → <em>metóxietano</em>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-block">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-emoji">🧂</div>
+      <div class="topic-title-wrap">
+        <div class="topic-title">Haletos Orgânicos</div>
+        <div class="topic-subtitle">Compostos com halogênio ligado ao carbono</div>
+      </div>
+      <button class="toggle-btn">﹢</button>
+    </div>
+    <div class="topic-content">
+      <div class="highlight hl-mint">
+        Haleto orgânico = halogênio (F, Cl, Br, I) ligado diretamente a carbono.<br>
+        <strong>Nomenclatura:</strong> nome do halogênio como prefixo (fluoro-, cloro-, bromo-, iodo-) + nome do hidrocarboneto.<br>
+        Ex: CH₃Cl → <em>clorometano</em> (gás hilariante de cozinha não, esse é o óxido nitroso 😄) | CHCl₃ → <em>triclorometano (clorofórmio)</em>
+      </div>
+      <div class="highlight hl-gold">
+        <strong>CFC (clorofluorcarboneto)</strong> — famoso por destruir a camada de ozônio. Questão clássica de prova!
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SOLUÇÕES ===== -->
+<div class="divider"><div class="divider-line"></div><span class="divider-icon">💧</span><div class="divider-line"></div></div>
+<section class="section" id="solucoes">
+  <div class="section-title"><span>Soluções</span> e Misturas</div>
+  <p class="section-sub">Entenda o que é uma solução e como classificá-la.</p>
+
+  <div class="topic-block">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-emoji">🔬</div>
+      <div class="topic-title-wrap">
+        <div class="topic-title">Misturas: Homogêneas, Heterogêneas e Coloides</div>
+        <div class="topic-subtitle">Efeito Tyndall e Movimento Browniano</div>
+      </div>
+      <button class="toggle-btn">﹢</button>
+    </div>
+    <div class="topic-content">
+      <table>
+        <thead><tr><th>Tipo</th><th>Aparência</th><th>Tamanho partículas</th><th>Exemplo</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Solução verdadeira</strong> (homogênea)</td><td>Transparente, 1 fase</td><td>&lt; 1 nm (íons/moléculas)</td><td>Sal dissolvido em água</td></tr>
+          <tr><td><strong>Coloide</strong> (dispersão coloidal)</td><td>Turvo/leitoso</td><td>1 – 100 nm</td><td>Leite, gelatina, névoa</td></tr>
+          <tr><td><strong>Suspensão</strong> (heterogênea)</td><td>Turvo, sedimenta</td><td>&gt; 100 nm</td><td>Areia em água, sangue</td></tr>
+        </tbody>
+      </table>
+      <div class="highlight hl-rose">
+        <strong>Efeito Tyndall 🔦</strong> — coloides desviam/dispersam a luz (feixe visível). Soluções verdadeiras NÃO fazem isso. É assim que se diferencia um colóide de uma solução!
+      </div>
+      <div class="highlight hl-lav">
+        <strong>Movimento Browniano</strong> — partículas coloidais ficam em movimento aleatório/ziguezague constante, causado pelo choque com moléculas do solvente. Isso explica por que colóides não sedimentam facilmente.
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-block">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-emoji">🧊</div>
+      <div class="topic-title-wrap">
+        <div class="topic-title">Coeficiente de Solubilidade e Classificação das Soluções</div>
+        <div class="topic-subtitle">Saturada, insaturada, supersaturada e com corpo de chão</div>
+      </div>
+      <button class="toggle-btn">﹢</button>
+    </div>
+    <div class="topic-content">
+      <div class="highlight hl-mint">
+        <strong>Coeficiente de solubilidade (CS)</strong> = quantidade máxima de soluto que dissolve em 100g de solvente a uma dada temperatura.
+      </div>
+      <table>
+        <thead><tr><th>Tipo de solução</th><th>O que significa</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Insaturada</strong></td><td>Quantidade de soluto &lt; CS. Ainda dissolve mais.</td></tr>
+          <tr><td><strong>Saturada</strong></td><td>Quantidade de soluto = CS. Limite atingido (sem corpo de chão).</td></tr>
+          <tr><td><strong>Saturada com corpo de chão</strong></td><td>Saturada + excesso de soluto sólido no fundo.</td></tr>
+          <tr><td><strong>Supersaturada</strong></td><td>Quantidade de soluto &gt; CS. Instável! Pequeno choque cristaliza.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="topic-block">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-emoji">⚡</div>
+      <div class="topic-title-wrap">
+        <div class="topic-title">Condutibilidade Elétrica das Soluções</div>
+        <div class="topic-subtitle">Eletrolíticas vs. não eletrolíticas</div>
+      </div>
+      <button class="toggle-btn">﹢</button>
+    </div>
+    <div class="topic-content">
+      <table>
+        <thead><tr><th>Tipo</th><th>Conduz eletricidade?</th><th>Por quê?</th><th>Exemplo</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Eletrolítica forte</strong></td><td>Sim, muito bem</td><td>Ionização/dissociação total</td><td>NaCl, HCl, NaOH</td></tr>
+          <tr><td><strong>Eletrolítica fraca</strong></td><td>Sim, pouco</td><td>Ionização parcial</td><td>CH₃COOH (ác. acético)</td></tr>
+          <tr><td><strong>Não eletrolítica</strong></td><td>Não</td><td>Sem íons livres</td><td>Sacarose em água, álcool</td></tr>
+        </tbody>
+      </table>
+      <div class="highlight hl-rose">
+        Condução elétrica = íons livres em movimento. Sem íons → sem condução. Compostos iônicos e ácidos/bases fortes se dissociam bem → ótimos condutores.
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-block">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-emoji">🔥</div>
+      <div class="topic-title-wrap">
+        <div class="topic-title">Termoquímica: Endotérmico e Exotérmico</div>
+        <div class="topic-subtitle">Energia nas reações químicas</div>
+      </div>
+      <button class="toggle-btn">﹢</button>
+    </div>
+    <div class="topic-content">
+      <div class="highlight hl-mint">
+        <strong>ΔH = H(produtos) − H(reagentes)</strong>
+      </div>
+      <table>
+        <thead><tr><th>Tipo</th><th>ΔH</th><th>O que acontece</th><th>Exemplo</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Exotérmico</strong></td><td>ΔH &lt; 0 (negativo)</td><td>Libera calor para o ambiente</td><td>Combustão, respiração celular</td></tr>
+          <tr><td><strong>Endotérmico</strong></td><td>ΔH &gt; 0 (positivo)</td><td>Absorve calor do ambiente</td><td>Fotossíntese, cozimento</td></tr>
+        </tbody>
+      </table>
+      <div class="highlight hl-gold">
+        <strong>Macete:</strong> Exo = EXpulsa calor (fica quente). Endo = ENtra calor (fica frio no ambiente).
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONCENTRAÇÃO ===== -->
+<div class="divider"><div class="divider-line"></div><span class="divider-icon">⚗️</span><div class="divider-line"></div></div>
+<section class="section" id="concentracao">
+  <div class="section-title">Unidades de <span>Concentração</span> e Cálculos</div>
+  <p class="section-sub">As fórmulas mais cobradas em prova. Decore, calcule, acerte! 💕</p>
+
+  <div class="topic-block">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-emoji">📐</div>
+      <div class="topic-title-wrap">
+        <div class="topic-title">Fórmulas de Concentração — Todas!</div>
+        <div class="topic-subtitle">Concentração comum, molaridade, título, molalidade...</div>
+      </div>
+      <button class="toggle-btn">﹢</button>
+    </div>
+    <div class="topic-content">
+      <div class="highlight hl-rose">
+        <strong>⚠️ Definições chave:</strong> soluto = o que dissolve | solvente = quem dissolve | solução = mistura final
+      </div>
+
+      <div class="formula">C = m₁ / V &nbsp;&nbsp;→&nbsp;&nbsp; <strong>Concentração comum (g/L)</strong></div>
+      <p style="font-size:0.88rem; color:var(--text-soft); margin-bottom:16px;">m₁ = massa do soluto (g) | V = volume da solução (L)</p>
+
+      <div class="formula">M = n / V &nbsp;&nbsp;→&nbsp;&nbsp; <strong>Molaridade (mol/L)</strong></div>
+      <p style="font-size:0.88rem; color:var(--text-soft); margin-bottom:16px;">n = moles de soluto (n = m / MM) | MM = massa molar</p>
+
+      <div class="formula">T = m₁ / m_solução &nbsp;&nbsp;→&nbsp;&nbsp; <strong>Título em massa (% m/m)</strong></div>
+      <p style="font-size:0.88rem; color:var(--text-soft); margin-bottom:16px;">Para % multiplique por 100. m_solução = m_soluto + m_solvente</p>
+
+      <div class="formula">% v/v = V₁ / V_solução × 100 &nbsp;&nbsp;→&nbsp;&nbsp; <strong>% em volume</strong></div>
+
+      <div class="formula">% m/v = m₁ (g) / V (mL) × 100 &nbsp;&nbsp;→&nbsp;&nbsp; <strong>% massa/volume</strong></div>
+
+      <div class="formula">w = n_soluto / n_total &nbsp;&nbsp;→&nbsp;&nbsp; <strong>Fração molar (Χ)</strong></div>
+      <p style="font-size:0.88rem; color:var(--text-soft); margin-bottom:16px;">n_total = n_soluto + n_solvente | Χ_soluto + Χ_solvente = 1</p>
+
+      <div class="formula">m (molalidade) = n_soluto / m_solvente(kg) &nbsp;&nbsp;→&nbsp;&nbsp; <strong>Molalidade (mol/kg)</strong></div>
+
+      <div class="highlight hl-mint">
+        <strong>ppm, ppb, ppt:</strong><br>
+        1 ppm = 1 mg de soluto em 1 L de solução (= 1 g/10⁶ g) — usado p/ poluentes, metais pesados em água<br>
+        1 ppb = 1 µg/L | 1 ppt = 1 ng/L
+      </div>
+
+      <div class="highlight hl-gold">
+        <strong>Densidade:</strong> d = m / V (g/mL). Liga a concentração em g/L com % m/m via:<br>
+        C (g/L) = T (% m/m) × d × 10
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-block">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-emoji">💦</div>
+      <div class="topic-title-wrap">
+        <div class="topic-title">Diluição de Soluções</div>
+        <div class="topic-subtitle">A fórmula mais simples de química</div>
+      </div>
+      <button class="toggle-btn">﹢</button>
+    </div>
+    <div class="topic-content">
+      <div class="highlight hl-rose">
+        Na diluição, <strong>a quantidade de soluto não muda</strong> — só aumenta o volume. Por isso:
+      </div>
+      <div class="formula">C₁ · V₁ = C₂ · V₂</div>
+      <p style="font-size:0.88rem; color:var(--text-soft); margin-bottom:16px; text-align:center;">C₁ e V₁ = antes da diluição | C₂ e V₂ = depois da diluição</p>
+      <div class="highlight hl-lav">
+        <strong>Também vale para molaridade:</strong> M₁ · V₁ = M₂ · V₂
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-block">
+    <div class="topic-header" onclick="toggle(this)">
+      <div class="topic-emoji">🧪</div>
+      <div class="topic-title-wrap">
+        <div class="topic-title">Mistura de Soluções</div>
+        <div class="topic-subtitle">Mesmo soluto, solutos diferentes e com reação</div>
+      </div>
+      <button class="toggle-btn">﹢</button>
+    </div>
+    <div class="topic-content">
+      <div class="highlight hl-mint">
+        <strong>Mesmo soluto, sem reação:</strong><br>
+        C_final = (C₁·V₁ + C₂·V₂) / (V₁ + V₂)<br>
+        A concentração final é a média ponderada!
+      </div>
+      <div class="highlight hl-lav">
+        <strong>Solutos diferentes, sem reação:</strong><br>
+        Calcule a concentração de cada soluto separadamente no volume total:<br>
+        C_A = (C_A · V_A) / V_total &nbsp;|&nbsp; C_B = (C_B · V_B) / V_total
+      </div>
+      <div class="highlight hl-rose">
+        <strong>Com reação química:</strong><br>
+        Ex: mistura ácido + base → use estequiometria para saber o que sobra (excesso) após a reação, então calcule a concentração do excesso no volume total.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== QUESTÕES RESOLVIDAS ===== -->
+<div class="divider"><div class="divider-line"></div><span class="divider-icon">📝</span><div class="divider-line"></div></div>
+<section class="section" id="questoes">
+  <div class="section-title">Questões <span>Resolvidas</span></div>
+  <p class="section-sub">Exercícios típicos de prova com resolução passo a passo. ✨</p>
+
+  <!-- Q1 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="q-number">1</div>
+      <div class="q-text"><strong>(Nomenclatura)</strong> Dê o nome IUPAC do composto: CH₃ — CH₂ — CH = CH₂</div>
+    </div>
+    <div class="question-body">
+      <div class="answer-label">Resolução</div>
+      <div class="answer-box">
+        1. Cadeia aberta, 4 carbonos → prefixo <strong>But-</strong><br>
+        2. Tem uma ligação dupla → infixo <strong>-en-</strong><br>
+        3. Numere do lado mais próximo da dupla: C1=C2 ficam mais próximos do lado do CH₂=<br>
+        4. Dupla entre C1 e C2 → <strong>but-1-eno</strong><br><br>
+        ✅ Resposta: <strong>But-1-eno (1-buteno)</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="q-number">2</div>
+      <div class="q-text"><strong>(Concentração)</strong> Dissolve-se 20g de NaCl em água suficiente para fazer 500 mL de solução. Qual a concentração em g/L?</div>
+    </div>
+    <div class="question-body">
+      <div class="answer-label">Resolução</div>
+      <div class="answer-box">
+        Dados: m₁ = 20g | V = 500 mL = 0,5 L<br><br>
+        C = m₁ / V<br>
+        C = 20 / 0,5<br>
+        <strong>C = 40 g/L</strong><br><br>
+        ✅ Resposta: <strong>40 g/L</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="q-number">3</div>
+      <div class="q-text"><strong>(Molaridade)</strong> Quantos gramas de H₂SO₄ (MM = 98 g/mol) precisam para fazer 2 L de solução 0,5 mol/L?</div>
+    </div>
+    <div class="question-body">
+      <div class="answer-label">Resolução</div>
+      <div class="answer-box">
+        M = n / V → n = M × V<br>
+        n = 0,5 × 2 = <strong>1 mol</strong><br><br>
+        m = n × MM<br>
+        m = 1 × 98 = <strong>98 g</strong><br><br>
+        ✅ Resposta: <strong>98 g de H₂SO₄</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="q-number">4</div>
+      <div class="q-text"><strong>(Diluição)</strong> Uma solução tem concentração de 8 g/L e volume de 250 mL. Adicionou-se água até 1 L. Qual a nova concentração?</div>
+    </div>
+    <div class="question-body">
+      <div class="answer-label">Resolução</div>
+      <div class="answer-box">
+        C₁ · V₁ = C₂ · V₂<br>
+        8 × 0,25 = C₂ × 1<br>
+        2 = C₂<br><br>
+        ✅ Resposta: <strong>C₂ = 2 g/L</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="q-number">5</div>
+      <div class="q-text"><strong>(Coloides)</strong> Por que o leite parece branco e opaco, enquanto a água com sal é transparente, mesmo que ambos sejam "misturas"?</div>
+    </div>
+    <div class="question-body">
+      <div class="answer-label">Resolução</div>
+      <div class="answer-box">
+        O leite é um <strong>coloide</strong> — partículas de gordura e proteína têm tamanho entre 1 e 100 nm. Essas partículas dispersam e desviam a luz (Efeito Tyndall), tornando o leite branco/opaco.<br><br>
+        Já a água com sal é uma <strong>solução verdadeira</strong> — os íons Na⁺ e Cl⁻ são menores que 1 nm e não dispersam a luz visível.<br><br>
+        ✅ Resposta: <strong>Efeito Tyndall nos coloides.</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="q-number">6</div>
+      <div class="q-text"><strong>(Funções Orgânicas)</strong> Identifique as funções dos compostos: (a) CH₃CH₂OH (b) CH₃CHO (c) CH₃COCH₃ (d) CH₃COOH</div>
+    </div>
+    <div class="question-body">
+      <div class="answer-label">Resolução</div>
+      <div class="answer-box">
+        (a) CH₃CH₂OH → grupo —OH em C saturado → <strong>Álcool</strong> (etanol)<br>
+        (b) CH₃CHO → grupo —CHO na ponta → <strong>Aldeído</strong> (etanal)<br>
+        (c) CH₃COCH₃ → C=O no meio da cadeia → <strong>Cetona</strong> (propanona / acetona)<br>
+        (d) CH₃COOH → grupo —COOH → <strong>Ácido Carboxílico</strong> (ácido acético)
+      </div>
+    </div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="q-number">7</div>
+      <div class="q-text"><strong>(Mistura de soluções)</strong> Mistura-se 200 mL de solução de NaCl a 10 g/L com 300 mL de solução de NaCl a 20 g/L. Qual a concentração final?</div>
+    </div>
+    <div class="question-body">
+      <div class="answer-label">Resolução</div>
+      <div class="answer-box">
+        Mesmo soluto → C_f = (C₁V₁ + C₂V₂) / (V₁ + V₂)<br><br>
+        C_f = (10 × 0,2 + 20 × 0,3) / (0,2 + 0,3)<br>
+        C_f = (2 + 6) / 0,5<br>
+        C_f = 8 / 0,5<br><br>
+        ✅ Resposta: <strong>C_f = 16 g/L</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="question-block">
+    <div class="question-header">
+      <div class="q-number">8</div>
+      <div class="q-text"><strong>(Termoquímica)</strong> Uma reação apresenta ΔH = −285 kJ. Ela é endotérmica ou exotérmica? O que isso significa?</div>
+    </div>
+    <div class="question-body">
+      <div class="answer-label">Resolução</div>
+      <div class="answer-box">
+        ΔH negativo → <strong>Exotérmica</strong><br><br>
+        Isso significa que os produtos têm energia menor que os reagentes. A diferença de energia é <strong>liberada para o ambiente</strong> na forma de calor. O sistema esfria os reagentes, mas aquece o ambiente ao redor.<br><br>
+        ✅ Resposta: <strong>Exotérmica — libera 285 kJ de calor.</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== QUIZ ===== -->
+<div class="divider"><div class="divider-line"></div><span class="divider-icon">🎯</span><div class="divider-line"></div></div>
+<section class="section" id="quiz">
+  <div class="section-title">Quiz <span>Interativo</span> 🌸</div>
+  <p class="section-sub">Teste seus conhecimentos! 15 questões para você arrasar na prova.</p>
+
+  <div class="quiz-container">
+    <div class="quiz-progress" id="quizProgress"></div>
+    <div id="quizBody"></div>
+    <div class="quiz-result" id="quizResult">
+      <div class="result-emoji" id="resultEmoji">🌸</div>
+      <div class="result-title" id="resultTitle"></div>
+      <div class="result-score" id="resultScore"></div>
+      <div class="result-sub" id="resultSub"></div>
+      <button class="btn" onclick="restartQuiz()" style="margin-top:20px;">Tentar novamente 🔄</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Feito com 💕 para você arrasar na prova de química.<br>
+  <strong>Química da Aprovação</strong> — Ensino Médio
+</footer>
+
+<script>
+// ---- TOGGLE ----
+function toggle(header) {
+  const content = header.nextElementSibling;
+  const btn = header.querySelector('.toggle-btn');
+  content.classList.toggle('open');
+  btn.textContent = content.classList.contains('open') ? '−' : '﹢';
+}
+
+// ---- QUIZ DATA ----
+const questions = [
+  {
+    q: "Qual é o nome IUPAC do composto CH₃—CH₂—CH₂—CH₃?",
+    opts: ["Propano", "Butano", "Pentano", "Etano"],
+    ans: 1,
+    exp: "4 carbonos em cadeia linear, sem insaturações → prefixo But- + infixo -an- + sufixo -o = Butano."
+  },
+  {
+    q: "Um carbono com hibridização sp² apresenta qual geometria?",
+    opts: ["Tetraédrica (109,5°)", "Linear (180°)", "Trigonal plana (120°)", "Piramidal"],
+    ans: 2,
+    exp: "sp² = 3 orbitais híbridos dispostos em plano → geometria trigonal plana, ângulos de 120°."
+  },
+  {
+    q: "Qual dessas substâncias é um ALDEÍDO?",
+    opts: ["CH₃COCH₃", "CH₃CH₂OH", "HCHO", "CH₃COOH"],
+    ans: 2,
+    exp: "HCHO (metanal/formaldeído) tem o grupo —CHO na extremidade da cadeia, característico dos aldeídos."
+  },
+  {
+    q: "O efeito Tyndall é característico de qual tipo de mistura?",
+    opts: ["Soluções verdadeiras", "Suspensões grosseiras", "Coloides", "Todas as misturas"],
+    ans: 2,
+    exp: "Coloides têm partículas entre 1 e 100 nm que desviam a luz visível → Efeito Tyndall."
+  },
+  {
+    q: "Dissolve-se 5g de soluto em 250 mL de solução. Qual a concentração em g/L?",
+    opts: ["10 g/L", "20 g/L", "25 g/L", "50 g/L"],
+    ans: 1,
+    exp: "C = m/V = 5g / 0,25L = 20 g/L."
+  },
+  {
+    q: "Em uma diluição: C₁=10 g/L, V₁=100 mL, V₂=500 mL. Qual é C₂?",
+    opts: ["1 g/L", "2 g/L", "5 g/L", "50 g/L"],
+    ans: 1,
+    exp: "C₁·V₁ = C₂·V₂ → 10×0,1 = C₂×0,5 → C₂ = 1/0,5 = 2 g/L."
+  },
+  {
+    q: "Uma reação com ΔH > 0 é classificada como:",
+    opts: ["Exotérmica", "Endotérmica", "Neutra", "Espontânea"],
+    ans: 1,
+    exp: "ΔH positivo = endotérmica. A reação absorve calor do ambiente. Produtos têm energia maior que reagentes."
+  },
+  {
+    q: "Qual derivado do petróleo é obtido na faixa de temperatura de 30 a 200°C?",
+    opts: ["Asfalto", "Óleo diesel", "Querosene", "Gasolina"],
+    ans: 3,
+    exp: "A gasolina é destilada entre 30 e 200°C. Acima disso vem o querosene (150-250°C) e diesel (200-350°C)."
+  },
+  {
+    q: "Dois radicais na posição 1,4 do anel benzênico formam um composto:",
+    opts: ["Orto", "Meta", "Para", "Alil"],
+    ans: 2,
+    exp: "Posições 1,4 são lados opostos do anel benzênico → chamadas de PARA (prefixo p-)."
+  },
+  {
+    q: "Qual é a molaridade de uma solução com 4 mol de soluto em 2 litros?",
+    opts: ["0,5 mol/L", "2 mol/L", "4 mol/L", "8 mol/L"],
+    ans: 1,
+    exp: "M = n/V = 4/2 = 2 mol/L."
+  },
+  {
+    q: "Qual solução conduz eletricidade?",
+    opts: ["Sacarose em água", "Álcool etílico puro", "NaCl em água", "Glicose em água"],
+    ans: 2,
+    exp: "NaCl se dissocia em Na⁺ e Cl⁻ → íons livres → conduz eletricidade. Sacarose e glicose não se ionizam."
+  },
+  {
+    q: "Uma solução está saturada com corpo de chão. O que acontece se você aquecer essa solução?",
+    opts: ["Precipita mais soluto", "Não muda nada", "O corpo de chão some (dissolve)", "Forma um coloide"],
+    ans: 2,
+    exp: "Ao aquecer, o coeficiente de solubilidade aumenta (para sólidos) → o excesso de soluto dissolve → o corpo de chão desaparece."
+  },
+  {
+    q: "O Movimento Browniano é observado em:",
+    opts: ["Cristais sólidos", "Partículas coloidais em suspensão", "Soluções verdadeiras", "Metais líquidos"],
+    ans: 1,
+    exp: "Partículas coloidais sofrem movimento aleatório constante (ziguezague) por colisão com as moléculas do solvente → Movimento Browniano."
+  },
+  {
+    q: "Qual é a fórmula correta para calcular molalidade?",
+    opts: ["m = n_soluto / V_solução(L)", "m = n_soluto / m_solvente(kg)", "m = m_soluto / V_solução", "m = n_total / m_solução"],
+    ans: 1,
+    exp: "Molalidade (m) = moles de soluto dividido pela MASSA do solvente em kg. Diferente da molaridade (que usa volume da solução)."
+  },
+  {
+    q: "1 ppm equivale a:",
+    opts: ["1 g por litro", "1 mg por litro", "1 µg por litro", "1 ng por litro"],
+    ans: 1,
+    exp: "1 ppm (parte por milhão) = 1 mg de soluto por 1 L de solução. Muito usado para poluentes em água."
+  }
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+function buildProgress() {
+  const p = document.getElementById('quizProgress');
+  p.innerHTML = '';
+  questions.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'progress-dot' + (i < current ? ' done' : i === current ? ' active' : '');
+    p.appendChild(d);
+  });
+}
+
+function buildQuestion() {
+  answered = false;
+  buildProgress();
+  const q = questions[current];
+  const body = document.getElementById('quizBody');
+  body.innerHTML = `
+    <div class="quiz-q-num">Questão ${current + 1} de ${questions.length}</div>
+    <div class="quiz-question">${q.q}</div>
+    <div class="quiz-options">
+      ${q.opts.map((o, i) => `<button class="quiz-option" onclick="answer(${i})">${String.fromCharCode(65+i)}) ${o}</button>`).join('')}
+    </div>
+    <div class="quiz-feedback" id="feedback"></div>
+    <div class="quiz-nav">
+      <div class="quiz-score">✨ Acertos: ${score}/${current}</div>
+      <button class="btn" id="nextBtn" onclick="next()" style="display:none">
+        ${current < questions.length - 1 ? 'Próxima →' : 'Ver resultado 🌸'}
+      </button>
+    </div>
+  `;
+}
+
+function answer(idx) {
+  if (answered) return;
+  answered = true;
+  const q = questions[current];
+  const opts = document.querySelectorAll('.quiz-option');
+  opts.forEach((o, i) => {
+    o.classList.add('disabled');
+    if (i === q.ans) o.classList.add('correct');
+    else if (i === idx) o.classList.add('wrong');
+  });
+  const fb = document.getElementById('feedback');
+  fb.classList.add('show');
+  if (idx === q.ans) {
+    score++;
+    fb.classList.add('ok');
+    fb.innerHTML = '✅ Correto! ' + q.exp;
+  } else {
+    fb.classList.add('fail');
+    fb.innerHTML = '❌ Incorreto. ' + q.exp;
+  }
+  document.getElementById('nextBtn').style.display = 'block';
+}
+
+function next() {
+  current++;
+  if (current >= questions.length) {
+    showResult();
+  } else {
+    buildQuestion();
+  }
+}
+
+function showResult() {
+  document.getElementById('quizBody').style.display = 'none';
+  document.getElementById('quizProgress').style.display = 'none';
+  const result = document.getElementById('quizResult');
+  result.classList.add('show');
+  const pct = Math.round(score / questions.length * 100);
+  let emoji, title, sub;
+  if (pct >= 80) { emoji='🌸✨'; title='Incrível! Você mandou bem!'; sub='Com esse desempenho, a prova vai ser fácil! Continua assim 💕'; }
+  else if (pct >= 60) { emoji='🌷'; title='Muito bem! Quase lá!'; sub='Você tá no caminho certo. Revise os erros e repita o quiz!'; }
+  else if (pct >= 40) { emoji='💪'; title='Bom começo!'; sub='Volte ao conteúdo, revise os pontos que erraste e tenta de novo!'; }
+  else { emoji='📚'; title='Hora de estudar mais!'; sub='Não desanima! Releia o resumo com calma e tente novamente. Você consegue! 💕'; }
+  document.getElementById('resultEmoji').textContent = emoji;
+  document.getElementById('resultTitle').textContent = title;
+  document.getElementById('resultScore').textContent = `${score}/${questions.length} (${pct}%)`;
+  document.getElementById('resultSub').textContent = sub;
+}
+
+function restartQuiz() {
+  current = 0; score = 0; answered = false;
+  document.getElementById('quizBody').style.display = 'block';
+  document.getElementById('quizProgress').style.display = 'flex';
+  document.getElementById('quizResult').classList.remove('show');
+  buildQuestion();
+}
+
+// INIT
+buildQuestion();
+</script>
+</body>
+</html>
